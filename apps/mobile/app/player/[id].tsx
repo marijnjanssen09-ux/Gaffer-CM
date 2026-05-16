@@ -1,0 +1,6 @@
+import { useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Card, Muted, Pill, Screen, SectionTitle, Title, Body } from '@cmc/ui';
+import { getRepository } from '../../src/data/mobileRepository';
+import { getContractRisk, type SquadPlayer } from '@cmc/domain';
+export default function PlayerDetail() { const { id }=useLocalSearchParams<{id:string}>(); const [player,setPlayer]=useState<SquadPlayer>(); useEffect(()=>{ void (async()=>{ if(id) setPlayer(await (await getRepository()).getSquadPlayer(id)); })(); }, [id]); return <Screen><Title>{player?.name ?? 'Player'}</Title><Card><SectionTitle>Confirmed save state</SectionTitle><Body>{player?.positions.join('/')} · OVR {player?.overall} / POT {player?.potential ?? '—'}</Body><Muted>Age {player?.age} · Role {player?.role} · Morale {player?.morale} · Form {player?.form}</Muted><Pill tone={player && getContractRisk(player,2026)==='urgent'?'warning':'default'}>{player ? getContractRisk(player,2026) : 'unknown'} contract</Pill></Card><Card><SectionTitle>Development & status</SectionTitle><Muted>{player?.developmentPlan ?? 'No plan'} · Injury: {player?.injuryStatus ?? 'unknown'}</Muted></Card></Screen>; }

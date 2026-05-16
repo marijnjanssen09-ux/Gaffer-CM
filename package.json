@@ -1,0 +1,18 @@
+{
+  "name": "career-mode-command-center",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.1",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "mobile:start": "pnpm --filter @cmc/mobile start",
+    "mobile:typecheck": "pnpm --filter @cmc/mobile typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.19",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

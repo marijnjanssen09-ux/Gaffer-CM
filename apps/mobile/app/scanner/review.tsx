@@ -1,0 +1,2 @@
+import { Card, Muted, Pill, Screen, SectionTitle, Title, Body } from '@cmc/ui';
+export default function ScannerReview() { return <Screen><Title>Review Scan</Title><Card><SectionTitle>Confirm before write</SectionTitle><Body>Uncertain fields will be highlighted here. Confirmed save state is never silently overwritten.</Body><Pill tone="warning">Needs user confirmation</Pill><Muted>Parser profiles are versioned by FC title and parser version.</Muted></Card></Screen>; }

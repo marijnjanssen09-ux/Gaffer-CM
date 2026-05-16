@@ -1,0 +1,2 @@
+import { Card, Muted, Pill, Screen, SectionTitle, Title, Body } from '@cmc/ui';
+export default function ScannerImport() { return <Screen><Title>Scanner Import</Title><Card><SectionTitle>Phase 3 beta scaffold</SectionTitle><Body>Screenshot import will run preprocess → OCR → parse → confidence scoring → review. It will not write to confirmed save data until the user confirms.</Body><Pill tone="warning">Scanner beta later</Pill><Muted>Raw OCR payloads remain separate from confirmed state.</Muted></Card></Screen>; }
