@@ -1,0 +1,2 @@
+import { Card, Muted, Pill, Screen, SectionTitle, Title, Body } from '@cmc/ui';
+export default function ManagerBrief() { return <Screen><Title>AI Manager Assistant</Title><Card><SectionTitle>Phase 2 scaffold</SectionTitle><Body>AI is server-mediated only and reads confirmed structured save snapshots. Mobile never stores provider secrets or calls OpenAI directly.</Body><Pill tone="warning">Not enabled in Phase 1</Pill><Muted>Responses API structured-output contracts are defined in packages/domain and Edge Function scaffolds.</Muted></Card></Screen>; }

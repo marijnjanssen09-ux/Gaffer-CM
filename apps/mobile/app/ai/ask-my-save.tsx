@@ -1,0 +1,2 @@
+import { Card, Muted, Pill, Screen, SectionTitle, Title, Body } from '@cmc/ui';
+export default function AskMySave() { return <Screen><Title>Ask My Save</Title><Card><SectionTitle>Traceable answers only</SectionTitle><Body>Questions will be answered from confirmed save data with supporting facts, actions, confidence, and limitations.</Body><Pill tone="warning">Phase 2 scaffold</Pill><Muted>No hallucinated players, contracts, fixtures, injuries, or budgets.</Muted></Card></Screen>; }

@@ -1,0 +1,12 @@
+import { z } from 'zod';
+import { askMySaveResponseSchema, managerBriefSchema } from '@cmc/domain';
+export const saveIdRequestSchema = z.object({ saveId: z.string().min(1) });
+export const askMySaveRequestSchema = z.object({ saveId: z.string().min(1), question: z.string().min(3), confirmedSnapshot: z.record(z.unknown()), promptVersion: z.literal('ask-my-save.v1').default('ask-my-save.v1') });
+export const askMySaveApiResponseSchema = z.object({ jobId: z.string(), output: askMySaveResponseSchema, metadata: z.object({ model: z.string(), latencyMs: z.number(), estimatedCostUsd: z.number().optional(), inputSnapshotHash: z.string(), createdAt: z.string() }) });
+export const managerBriefRequestSchema = z.object({ saveId: z.string().min(1), confirmedSnapshot: z.record(z.unknown()), promptVersion: z.literal('manager-brief.v1').default('manager-brief.v1') });
+export const managerBriefApiResponseSchema = z.object({ jobId: z.string(), output: managerBriefSchema, metadata: z.object({ model: z.string(), latencyMs: z.number(), estimatedCostUsd: z.number().optional(), inputSnapshotHash: z.string(), createdAt: z.string() }) });
+export const exportMyDataResponseSchema = z.object({ generatedAt: z.string(), saves: z.array(z.record(z.unknown())) });
+export type AskMySaveRequest = z.infer<typeof askMySaveRequestSchema>;
+export type AskMySaveApiResponse = z.infer<typeof askMySaveApiResponseSchema>;
+export type ManagerBriefRequest = z.infer<typeof managerBriefRequestSchema>;
+export type ManagerBriefApiResponse = z.infer<typeof managerBriefApiResponseSchema>;

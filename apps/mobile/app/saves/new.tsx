@@ -1,0 +1,7 @@
+import { useState } from 'react';
+import { router } from 'expo-router';
+import { TextInput } from 'react-native';
+import { Card, PrimaryButton, Screen, Title, Body, colors } from '@cmc/ui';
+import { createId, REALISM_PRESETS } from '@cmc/domain';
+import { getRepository, setActiveSaveId } from '../../src/data/mobileRepository';
+export default function NewSave() { const [clubName,setClubName]=useState(''); async function createSave(){ const repo=await getRepository(); const now=new Date().toISOString(); const id=createId('save'); await repo.upsertSave({ id, title: `${clubName || 'New Club'} Career`, clubName: clubName || 'New Club', fcTitle:'FC 26', currentSeason:2026, isGuest:true, createdAt:now, updatedAt:now }); await repo.upsertSettings({ id:createId('settings'), saveId:id, realismRules:REALISM_PRESETS.moderate_realism, privacy:{ cloudBackupEnabled:false, analyticsEnabled:false, cloudOcrEnabled:false }, createdAt:now, updatedAt:now }); await setActiveSaveId(id); router.replace('/(tabs)/dashboard'); } return <Screen><Title>Create Manual Save</Title><Card><Body>Guest mode first. You can upgrade to an account later without breaking local saves.</Body><TextInput value={clubName} onChangeText={setClubName} placeholder="Club name" placeholderTextColor={colors.muted} style={{ color: colors.ink, borderColor: colors.line, borderWidth: 1, borderRadius: 12, padding: 12 }} /></Card><PrimaryButton label="Create Save Offline" onPress={createSave} /></Screen>; }
